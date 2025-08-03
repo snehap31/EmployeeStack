@@ -2,18 +2,22 @@ import React, { useState } from 'react'
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-
+import './Employee.css';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 const Employee = () => {
 
+  const navigate=useNavigate();
   const [form,setForm]=useState({
-    Name:' ',
-    Designation:' ',
-    Location:' ',
-    Salary:' '
+    name:' ',
+    designation:' ',
+    location:' ',
+    salary:' '
   })
 
   let print = () =>{
     console.log(form);
+    axios.post('http://localhost:8081/add',form).then((res)=>{alert("Succesfully added")}).catch((err)=>{console.log(err)})
   } 
 
   let updateValue=(e)=>{
@@ -23,19 +27,21 @@ const Employee = () => {
   }
   return (
     <>
+    <center>
+      <h1>Employee Details</h1>
 <Box
       component="form"
       sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }}
       noValidate
       autoComplete="off"
     >
-      <div>
+      <div id='down'>
         <TextField
           required
           id="outlined-required"
           label="Name"
-          name="Name"
-          value={form.Name}
+          name="name"
+          value={form.name}
           onChange={updateValue}
         />
         </div>
@@ -44,8 +50,8 @@ const Employee = () => {
           required
           id="outlined-required"
           label="Designation"
-          name="Designation"
-          value={form.Designation}
+          name="designation"
+          value={form.designation}
           onChange={updateValue}
         />
         </div>
@@ -54,8 +60,8 @@ const Employee = () => {
           required
           id="outlined-required"
           label="Location"
-          name="Location"
-          value={form.Location}
+          name="location"
+          value={form.location}
           onChange={updateValue}
         />
         </div>
@@ -64,13 +70,14 @@ const Employee = () => {
           required
           id="outlined-required"
           label="Salary"
-          name="Salary"
-          value={form.Salary}
+          name="salary"
+          value={form.salary}
           onChange={updateValue}
         />
         </div>
         <Button variant="contained" onClick={print}>Submit</Button>
     </Box>
+    </center>
     </>
   )
 }

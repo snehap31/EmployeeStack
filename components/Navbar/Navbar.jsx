@@ -6,9 +6,15 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
+  let token=localStorage.getItem('token')
+    let navigate=useNavigate()
+    let clearUser=()=>{
+      localStorage.removeItem("token");
+      navigate('/')
+    }
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
@@ -25,8 +31,14 @@ const Navbar = () => {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Employee
           </Typography>
-          <Link to="/"><Button color="inherit">Home</Button></Link>
-          <Link to="/add"><Button color="inherit">Form</Button></Link>
+          {!token && (<Button variant="contained" onClick={() => navigate("/")}>Login</Button>)}
+          {token && (<>
+          <Link to="/home"><Button color="inherit" style={{color:'white'}}>Home</Button></Link>
+          <Link to="/add"><Button color="inherit" style={{color:'white'}}>Form</Button></Link>
+          </>)}
+          {token && (<>
+          <Button variant="contained" onClick={clearUser}> Logout </Button>
+          </>)}
         </Toolbar>
       </AppBar>
     </Box>
